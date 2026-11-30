@@ -1,0 +1,6 @@
+# rust file	package	upstream path	reference
+crates/psr-log/src/lib.rs	psr/log	src/LoggerInterface.php	f16e1d5863e37f8d8c2a01719f5b34baa2b714d3
+crates/psr-log/src/lib.rs	psr/log	src/LogLevel.php	f16e1d5863e37f8d8c2a01719f5b34baa2b714d3
+crates/psr-log/src/lib.rs	psr/log	src/NullLogger.php	f16e1d5863e37f8d8c2a01719f5b34baa2b714d3
+crates/psr-log/src/lib.rs	psr/log	src/AbstractLogger.php	f16e1d5863e37f8d8c2a01719f5b34baa2b714d3
+crates/psr-log/src/lib.rs	psr/log	src/LoggerTrait.php	f16e1d5863e37f8d8c2a01719f5b34baa2b714d3
