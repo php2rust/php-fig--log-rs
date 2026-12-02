@@ -14,22 +14,32 @@
 
 #![forbid(unsafe_code)]
 
-use std::{fmt, sync::Arc};
+use std::error::Error;
+use std::{fmt, sync};
 
 /// The eight RFC 5424 levels. `as_str()` is the PSR-3 string form.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub enum LogLevel {
+    /// `LogLevel::EMERGENCY`: system is unusable.
     Emergency,
+    /// `LogLevel::ALERT`: action must be taken immediately.
     Alert,
+    /// `LogLevel::CRITICAL`: critical conditions.
     Critical,
+    /// `LogLevel::ERROR`: runtime errors that do not require immediate action.
     Error,
+    /// `LogLevel::WARNING`: exceptional occurrences that are not errors.
     Warning,
+    /// `LogLevel::NOTICE`: normal but significant events.
     Notice,
+    /// `LogLevel::INFO`: interesting events.
     Info,
+    /// `LogLevel::DEBUG`: detailed debug information.
     Debug,
 }
 
 impl LogLevel {
+    /// Every level, from the most to the least severe.
     pub const ALL: [Self; 8] = [
         Self::Emergency,
         Self::Alert,
@@ -41,6 +51,7 @@ impl LogLevel {
         Self::Debug,
     ];
 
+    /// The PSR-3 string form, the value of the `LogLevel` constant.
     pub const fn as_str(self) -> &'static str {
         match self {
             Self::Emergency => "emergency",
@@ -64,9 +75,14 @@ impl fmt::Display for LogLevel {
 /// A context value.
 #[derive(Clone)]
 pub enum ContextValue {
+    /// A string value.
     String(String),
     /// The `exception` entry.
-    Exception(Arc<dyn std::error::Error + Send + Sync>),
+    #[expect(
+        clippy::disallowed_types,
+        reason = "a thrown PHP exception object is shared by every holder of it"
+    )]
+    Exception(sync::Arc<dyn Error + Send + Sync>),
     /// Any other PHP value (PSR-3's `mixed`): an array of route
     /// parameters, a number, null.
     Value(php_value::Value),
