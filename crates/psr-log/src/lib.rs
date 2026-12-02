@@ -14,7 +14,8 @@
 
 #![forbid(unsafe_code)]
 
-use std::{fmt, sync::Arc};
+use std::fmt;
+use std::sync::Arc;
 
 /// The eight RFC 5424 levels. `as_str()` is the PSR-3 string form.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
