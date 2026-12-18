@@ -10,7 +10,7 @@
 //!
 //! psr/log copyright (c) PHP Framework Interoperability Group; MIT.
 //!
-//! Upstream: psr/log src/LoggerInterface.php src/LogLevel.php src/NullLogger.php src/AbstractLogger.php src/LoggerTrait.php
+//! Upstream: psr/log src/LoggerInterface.php src/LogLevel.php src/NullLogger.php src/AbstractLogger.php src/LoggerTrait.php src/InvalidArgumentException.php
 
 #![forbid(unsafe_code)]
 
