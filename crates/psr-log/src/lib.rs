@@ -1,5 +1,6 @@
 //! Port of psr/log (PSR-3): LoggerInterface.php, LogLevel.php,
-//! NullLogger.php, with AbstractLogger.php and LoggerTrait.php as the
+//! NullLogger.php (LoggerAwareInterface.php and LoggerAwareTrait.php are
+//! [`logger_aware`]), with AbstractLogger.php and LoggerTrait.php as the
 //! trait's provided methods.
 //!
 //! PSR-3's `$level` is any value and an unknown one throws
@@ -14,8 +15,12 @@
 
 #![forbid(unsafe_code)]
 
+pub mod logger_aware;
+
 use std::error::Error;
 use std::{fmt, sync};
+
+pub use logger_aware::{LoggerAware, LoggerAwareInterface, SharedLogger};
 
 /// The eight RFC 5424 levels. `as_str()` is the PSR-3 string form.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]

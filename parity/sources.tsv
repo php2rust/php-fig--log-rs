@@ -5,3 +5,5 @@ crates/psr-log/src/lib.rs	psr/log	src/NullLogger.php	f16e1d5863e37f8d8c2a01719f5
 crates/psr-log/src/lib.rs	psr/log	src/AbstractLogger.php	f16e1d5863e37f8d8c2a01719f5b34baa2b714d3
 crates/psr-log/src/lib.rs	psr/log	src/LoggerTrait.php	f16e1d5863e37f8d8c2a01719f5b34baa2b714d3
 crates/psr-log/src/lib.rs	psr/log	src/InvalidArgumentException.php	f16e1d5863e37f8d8c2a01719f5b34baa2b714d3
+crates/psr-log/src/logger_aware.rs	psr/log	src/LoggerAwareInterface.php	f16e1d5863e37f8d8c2a01719f5b34baa2b714d3
+crates/psr-log/src/logger_aware.rs	psr/log	src/LoggerAwareTrait.php	f16e1d5863e37f8d8c2a01719f5b34baa2b714d3

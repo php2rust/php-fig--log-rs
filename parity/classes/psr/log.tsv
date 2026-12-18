@@ -2,8 +2,8 @@
 src/AbstractLogger.php	AbstractLogger	5	ported	crates/psr-log/src/lib.rs
 src/InvalidArgumentException.php	InvalidArgumentException	4	ported	crates/psr-log/src/lib.rs
 src/LogLevel.php	LogLevel	12	ported	crates/psr-log/src/lib.rs
-src/LoggerAwareInterface.php	LoggerAwareInterface	5	pending	
-src/LoggerAwareTrait.php	LoggerAwareTrait	9	pending	
+src/LoggerAwareInterface.php	LoggerAwareInterface	5	ported	crates/psr-log/src/logger_aware.rs
+src/LoggerAwareTrait.php	LoggerAwareTrait	9	ported	crates/psr-log/src/logger_aware.rs
 src/LoggerInterface.php	LoggerInterface	13	ported	crates/psr-log/src/lib.rs
 src/LoggerTrait.php	LoggerTrait	37	ported	crates/psr-log/src/lib.rs
 src/NullLogger.php	NullLogger	7	ported	crates/psr-log/src/lib.rs
