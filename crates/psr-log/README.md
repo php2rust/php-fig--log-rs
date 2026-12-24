@@ -1,6 +1,6 @@
 # PSR-3 logger interface
 
-Private workspace crate: a port of `psr/log` 3.0.2 (`f16e1d58`), as
+A port of `psr/log` 3.0.2 (`f16e1d58`), as
 installed by symfony/demo. MIT; psr/log copyright PHP Framework
 Interoperability Group. Unofficial.
 

@@ -21,6 +21,7 @@ use std::error::Error;
 use std::{fmt, sync};
 
 pub use logger_aware::{LoggerAware, LoggerAwareInterface, SharedLogger};
+use php2rs_compatibility_tools::value as php_value;
 
 /// The eight RFC 5424 levels. `as_str()` is the PSR-3 string form.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
