@@ -19,7 +19,10 @@ they are not intended to be installed in an existing PHP application as
 package substitutes. Supported behavior is limited to each project's
 documented scope.
 
-An unofficial partial Rust port of [php-fig/log](https://github.com/php-fig/log). See the [crate README](crates/psr-log/README.md) and parity metadata for scope and upstream revision.
+An unofficial Rust port of [php-fig/log](https://github.com/php-fig/log). See the [crate README](crates/psr-log/README.md) and parity metadata for scope and upstream revision.
+
+The differences from PHP, with their reasons and tests, are in
+[docs/differences.md](docs/differences.md).
 
 ## Checks
 
