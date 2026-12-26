@@ -9,10 +9,11 @@ Interoperability Group. Unofficial.
 | `LoggerInterface::log(level, message, context)` and the eight level methods, which delegate to `log` | `LoggerInterface.php`, `LoggerTrait.php`, `AbstractLogger.php` | Unit tests |
 | Levels and their string forms (`emergency` … `debug`) | `LogLevel.php` | Unit tests |
 | `NullLogger` discards records | `NullLogger.php` | Unit test |
+| `LoggerAwareInterface`, and `LoggerAware` as the property of the trait | `LoggerAwareInterface.php`, `LoggerAwareTrait.php` | Unit tests |
+| `LoggerAwareInterface`, and `LoggerAware` as the property of the trait | `LoggerAwareInterface.php`, `LoggerAwareTrait.php` | Unit tests |
 
 The package has no PHPUnit tests upstream. Levels are a closed enum, so
 PSR-3's `InvalidArgumentException` for an unknown level cannot occur.
 Context is an ordered list of named values: strings, (under `exception`)
 an error, or any other PHP value as a php-value `Value` (PSR-3's
-`mixed`, such as RouterListener's route parameters). `LoggerAwareInterface`/`LoggerAwareTrait` are not ported: Rust
-code takes the logger in its constructor.
+`mixed`, such as RouterListener's route parameters).
