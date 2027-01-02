@@ -1,13 +1,30 @@
-//! Port of psr/log (PSR-3): LoggerInterface.php, LogLevel.php,
-//! NullLogger.php (LoggerAwareInterface.php and LoggerAwareTrait.php are
-//! [`logger_aware`]), with AbstractLogger.php and LoggerTrait.php as the
-//! trait's provided methods.
+//! An unofficial Rust port of [psr/log](https://github.com/php-fig/log) 3.0.2:
+//! the PSR-3 logger interface as a Rust trait.
+//!
+//! ```
+//! use php2rs_php_fig_log::{Context, LogLevel, LoggerInterface, context};
+//!
+//! struct StandardError;
+//!
+//! impl LoggerInterface for StandardError {
+//!     fn log(&self, level: LogLevel, message: &str, context: Context) {
+//!         eprintln!("[{level}] {message} {context:?}");
+//!     }
+//! }
+//!
+//! // `log()` is the only required method: the methods of the levels call it.
+//! StandardError.warning("The disk is almost full.", context([("mount", "/var")]));
+//! ```
+//!
+//! The [list of differences from PHP][differences] is in the repository.
+//!
+//! [differences]: https://github.com/php2rust/php-fig--log-rs/blob/main/docs/differences.md
 //!
 //! PSR-3's `$level` is any value and an unknown one throws
 //! `InvalidArgumentException`; here it is the closed `LogLevel` enum, so that
 //! error cannot occur. `$context` is an ordered list of named values; the
 //! `exception` key holds a `Throwable`, as PSR-3 specifies; any other value
-//! is a php-value `Value`.
+//! is a `Value`.
 //!
 //! psr/log copyright (c) PHP Framework Interoperability Group; MIT.
 //!
